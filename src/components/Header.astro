@@ -1,0 +1,89 @@
+---
+import { Menu, X } from 'lucide-astro';
+import { NAV_PRIMARY, BOOK_HREF, BOOK_LABEL } from '../consts';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string, path: string): boolean {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-neutral-200 bg-surface/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a
+      href="/"
+      class="font-heading text-lg font-semibold tracking-tight text-primary transition-colors duration-150 hover:text-secondary"
+    >
+      Wraptron <span class="text-accent">Insights</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
+      {
+        NAV_PRIMARY.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'rounded-DEFAULT px-3 py-2 text-base font-medium transition-colors duration-150',
+              isActive(item.href, currentPath)
+                ? 'bg-neutral-100 text-primary'
+                : 'text-text-muted hover:bg-neutral-50 hover:text-primary',
+            ]}
+            aria-current={isActive(item.href, currentPath) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={BOOK_HREF}
+        class="ml-2 inline-flex items-center rounded-DEFAULT bg-accent px-4 py-2 text-base font-semibold text-primary transition-colors duration-150 hover:bg-accent-hover"
+      >
+        {BOOK_LABEL}
+      </a>
+    </nav>
+
+    <details class="group relative md:hidden">
+      <summary
+        class="flex cursor-pointer list-none items-center justify-center rounded-DEFAULT border border-neutral-200 bg-surface p-2 text-primary [&::-webkit-details-marker]:hidden"
+        aria-label="Open menu"
+      >
+        <Menu class="size-5 group-open:hidden" aria-hidden="true" />
+        <X class="hidden size-5 group-open:block" aria-hidden="true" />
+      </summary>
+      <div
+        class="absolute right-0 mt-2 w-56 rounded-DEFAULT border border-neutral-200 bg-surface p-2 shadow-soft motion-safe:animate-fade-up"
+      >
+        <nav class="flex flex-col gap-1" aria-label="Mobile">
+          {
+            NAV_PRIMARY.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'rounded-DEFAULT px-3 py-2 text-base font-medium',
+                  isActive(item.href, currentPath)
+                    ? 'bg-neutral-100 text-primary'
+                    : 'text-text-muted hover:bg-neutral-50 hover:text-primary',
+                ]}
+                aria-current={isActive(item.href, currentPath) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a
+            href={BOOK_HREF}
+            class="mt-1 rounded-DEFAULT bg-accent px-3 py-2 text-center text-base font-semibold text-primary hover:bg-accent-hover"
+          >
+            {BOOK_LABEL}
+          </a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>

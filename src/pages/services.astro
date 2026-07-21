@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import LeadCTA from '../components/LeadCTA.astro';
+import { services } from '../data/services';
+
+const groups = ['Solutions', 'Products', 'Services'] as const;
+
+const title = 'Services';
+const description =
+  'Web, mobile, AI, analytics, and cloud services from Wraptron — scoped to your stage, with a clear path to book a discovery call.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero
+    eyebrow="Services"
+    heading="Web, mobile, and AI builds scoped to your stage"
+    subheading="Outcome-oriented capabilities aligned with how Wraptron ships — from MVP to growth, with CTAs that go straight to a discovery call."
+    primaryCta={{ label: 'Book Appointment', href: '/book' }}
+  />
+
+  {
+    groups.map((group) => {
+      const items = services.filter((s) => s.group === group);
+      return (
+        <section class="border-b border-neutral-200">
+          <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+            <SectionHeading
+              eyebrow={group}
+              heading={
+                group === 'Solutions'
+                  ? 'Solve the hard product problems'
+                  : group === 'Products'
+                    ? 'Ship the surfaces users touch'
+                    : 'Keep delivery and infrastructure steady'
+              }
+            />
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {items.map((service) => (
+                <ServiceCard
+                  title={service.title}
+                  description={service.description}
+                  bestFor={service.bestFor}
+                  href="/book"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <LeadCTA
+    heading="Not sure which service fits?"
+    body="Book a 30-minute discovery call — we’ll map scope, timeline, and fit without a generic pitch deck."
+  />
+</BaseLayout>

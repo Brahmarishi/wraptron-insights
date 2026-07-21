@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPublishedPosts, postHref, uniqueCategories, uniqueTags, slugify } from '../../lib/posts';
+import { POSTS_PER_PAGE } from '../../consts';
+
+export async function getStaticPaths({ paginate }) {
+  const posts = await getPublishedPosts();
+  return paginate(posts, { pageSize: POSTS_PER_PAGE });
+}
+
+const { page } = Astro.props;
+const allPosts = await getPublishedPosts();
+const categories = uniqueCategories(allPosts);
+const tags = uniqueTags(allPosts);
+
+const title =
+  page.currentPage === 1 ? 'Insights' : `Insights — Page ${page.currentPage}`;
+const description =
+  'Practical product and engineering insights from Wraptron — discovery, MVP scope, AI, and delivery notes for founders.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero
+    eyebrow="Insights"
+    heading="Notes that earn the next conversation"
+    subheading="Practical articles on product and engineering — written to help founders decide, scope, and ship."
+  />
+
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-10 flex flex-col gap-4 border-b border-neutral-200 pb-8 lg:flex-row lg:items-start lg:justify-between">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-secondary">Browse by category</p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {
+            categories.map((category) => (
+              <li>
+                <a
+                  href={`/insights/category/${slugify(category)}`}
+                  class="rounded-DEFAULT border border-neutral-200 bg-surface px-3 py-1.5 text-sm font-medium text-primary hover:border-accent"
+                >
+                  {category}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-secondary">Popular tags</p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {
+            tags.slice(0, 8).map((tag) => (
+              <li>
+                <a
+                  href={`/insights/tag/${slugify(tag)}`}
+                  class="rounded-DEFAULT bg-neutral-100 px-3 py-1.5 text-sm text-text-muted hover:bg-neutral-200 hover:text-primary"
+                >
+                  {tag}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        page.data.map((post) => (
+          <PostCard
+            title={post.data.title}
+            description={post.data.description}
+            href={postHref(post)}
+            pubDate={post.data.pubDate}
+            category={post.data.category}
+            tags={post.data.tags}
+          />
+        ))
+      }
+    </div>
+
+    {
+      page.lastPage > 1 && (
+        <nav class="mt-12 flex items-center justify-between border-t border-neutral-200 pt-6" aria-label="Pagination">
+          {page.url.prev ? (
+            <a href={page.url.prev} class="font-semibold text-secondary hover:text-accent">
+              ← Previous
+            </a>
+          ) : (
+            <span class="text-text-muted">← Previous</span>
+          )}
+          <p class="text-sm text-text-muted">
+            Page {page.currentPage} of {page.lastPage}
+          </p>
+          {page.url.next ? (
+            <a href={page.url.next} class="font-semibold text-secondary hover:text-accent">
+              Next →
+            </a>
+          ) : (
+            <span class="text-text-muted">Next →</span>
+          )}
+        </nav>
+      )
+    }
+  </div>
+</BaseLayout>

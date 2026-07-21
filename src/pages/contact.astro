@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactForm from '../components/ContactForm.svelte';
+import { Mail, Phone } from 'lucide-astro';
+import { ORGANIZATION } from '../consts';
+
+const title = 'Contact';
+const description =
+  'Contact Wraptron — email, phone, or send a message. Prefer a live conversation? Book a discovery call instead.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero
+    eyebrow="Contact"
+    heading="Tell us what you are building"
+    subheading="Send a note and we will reply within one business day. If you already know you want a live conversation, book a discovery call instead."
+    primaryCta={{ label: 'Book Appointment', href: '/book' }}
+  />
+
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div>
+      <h2 class="mb-4">Contact details</h2>
+      <ul class="space-y-4 text-lg">
+        <li>
+          <a
+            href={`mailto:${ORGANIZATION.email}`}
+            class="inline-flex items-center gap-2 font-medium text-secondary hover:text-accent"
+          >
+            <Mail class="size-5" aria-hidden="true" />
+            {ORGANIZATION.email}
+          </a>
+        </li>
+        <li>
+          <a
+            href={`tel:${ORGANIZATION.telephone.replace(/[^+\d]/g, '')}`}
+            class="inline-flex items-center gap-2 font-medium text-secondary hover:text-accent"
+          >
+            <Phone class="size-5" aria-hidden="true" />
+            {ORGANIZATION.telephone}
+          </a>
+        </li>
+      </ul>
+      <p class="mt-6 text-base text-text-muted">
+        {ORGANIZATION.name}
+        <br />
+        Chennai · remote-friendly collaboration worldwide
+      </p>
+      <p class="mt-8 text-base text-text-muted">
+        Prefer calendar-first? Head to
+        <a href="/book" class="font-semibold text-secondary hover:text-accent">Book Appointment</a>.
+      </p>
+    </div>
+
+    <div class="rounded-DEFAULT border border-neutral-200 bg-surface p-6 shadow-soft sm:p-8">
+      <h2 class="mb-6 text-xl">Send a message</h2>
+      <ContactForm client:visible />
+    </div>
+  </div>
+</BaseLayout>

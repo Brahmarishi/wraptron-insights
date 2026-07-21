@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import BookingForm from '../components/BookingForm.svelte';
+import SectionHeading from '../components/SectionHeading.astro';
+
+const title = 'Book Appointment';
+const description =
+  'Book a 30-minute Wraptron discovery call — we will map scope, timeline, and fit for your product idea.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero
+    eyebrow="Book Appointment"
+    heading="Book a 30-minute discovery call"
+    subheading="Share a short brief and a preferred time. We will confirm a slot within one business day and come prepared with questions on scope, timeline, and fit."
+  />
+
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-5 lg:px-8">
+    <div class="lg:col-span-3">
+      <div class="rounded-DEFAULT border border-neutral-200 bg-surface p-6 shadow-soft sm:p-8">
+        <h2 class="mb-6 text-xl">Request a discovery slot</h2>
+        <BookingForm client:visible />
+      </div>
+    </div>
+
+    <aside class="lg:col-span-2">
+      <SectionHeading
+        heading="What happens next"
+        lede="Plain steps — no coy follow-up sequences."
+      />
+      <ol class="space-y-4 text-base text-text-muted">
+        <li class="rounded-DEFAULT border border-neutral-200 bg-neutral-50 p-4">
+          <strong class="text-primary">1. We review your brief</strong>
+          <p class="mt-1">Within one business day we confirm a time that works for both sides.</p>
+        </li>
+        <li class="rounded-DEFAULT border border-neutral-200 bg-neutral-50 p-4">
+          <strong class="text-primary">2. Discovery call (30 minutes)</strong>
+          <p class="mt-1">Outcome, constraints, MVP boundary, and whether we are a fit.</p>
+        </li>
+        <li class="rounded-DEFAULT border border-neutral-200 bg-neutral-50 p-4">
+          <strong class="text-primary">3. Written next steps</strong>
+          <p class="mt-1">A short summary of scope options and a clear recommendation — including if we are not the right partner.</p>
+        </li>
+      </ol>
+      <p class="mt-6 text-sm text-text-muted">
+        Prefer email first?
+        <a href="/contact" class="font-semibold text-secondary hover:text-accent">Contact us</a>
+        instead. Calendar embeds (Calendly/Cal.com) can replace this form when credentials are ready.
+      </p>
+    </aside>
+  </div>
+</BaseLayout>

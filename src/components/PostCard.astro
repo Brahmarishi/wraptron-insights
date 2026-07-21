@@ -1,0 +1,61 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  pubDate: Date;
+  category: string;
+  tags?: string[];
+}
+
+const { title, description, href, pubDate, category, tags = [] } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('en-IN', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+---
+
+<article
+  class="group relative flex flex-col rounded-DEFAULT border border-neutral-200 bg-surface p-6 shadow-soft transition-[border-color,box-shadow] duration-150 hover:border-accent"
+>
+  <div class="mb-3 flex flex-wrap items-center gap-2 text-sm text-text-muted">
+    <a
+      href={`/insights/category/${category.toLowerCase().replace(/\s+/g, '-')}`}
+      class="relative z-10 font-medium text-secondary hover:text-accent"
+    >
+      {category}
+    </a>
+    <span aria-hidden="true">·</span>
+    <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+  </div>
+  <h3 class="font-heading text-xl font-semibold text-primary">
+    <a href={href} class="after:absolute after:inset-0">
+      {title}
+      <ArrowUpRight
+        class="ml-1 inline size-4 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+        aria-hidden="true"
+      />
+    </a>
+  </h3>
+  <p class="mt-2 flex-1 text-base text-text-muted">{description}</p>
+  {
+    tags.length > 0 && (
+      <ul class="relative z-10 mt-4 flex flex-wrap gap-2">
+        {tags.slice(0, 3).map((tag) => (
+          <li>
+            <a
+              href={`/insights/tag/${tag.toLowerCase().replace(/\s+/g, '-')}`}
+              class="rounded-DEFAULT bg-neutral-100 px-2 py-0.5 text-sm text-text-muted hover:bg-neutral-200 hover:text-primary"
+            >
+              {tag}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>

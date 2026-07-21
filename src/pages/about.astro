@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import LeadCTA from '../components/LeadCTA.astro';
+import { ORGANIZATION } from '../consts';
+
+const title = 'About';
+const description =
+  'Wraptron helps founders turn product ideas into shipped software. Learn how we work, who builds, and how remote collaboration works from Chennai.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero
+    eyebrow="About Wraptron"
+    heading="Ideas to life — with builders you can name"
+    subheading="We are a software development partner for growing businesses and startups who need clarity on scope, reliable delivery, and a fast path to a real conversation."
+  />
+
+  <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+    <SectionHeading heading="Our story" />
+    <div class="space-y-5 text-lg text-text-muted">
+      <p>
+        {ORGANIZATION.name} partners with founders who have a product idea and need a team that
+        ships. We work across web, mobile, AI, and branding & strategy — always with an eye on the
+        outcome that matters for your stage, not a bloated phase plan.
+      </p>
+      <p>
+        Based in Chennai and comfortable with remote collaboration, we treat communication as part
+        of the craft: named ownership, written updates, and overlap hours reserved for decisions.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-y border-neutral-200 bg-surface">
+    <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+      <SectionHeading
+        heading="How we work"
+        lede="A delivery process built for early-stage constraints — time, budget, and uncertainty."
+      />
+      <ol class="space-y-6">
+        <li class="rounded-DEFAULT border border-neutral-200 bg-background p-5">
+          <h3 class="text-primary">1. Discovery</h3>
+          <p class="mt-2 text-text-muted">
+            We map outcome, constraints, MVP boundary, and risks before writing production code.
+          </p>
+        </li>
+        <li class="rounded-DEFAULT border border-neutral-200 bg-background p-5">
+          <h3 class="text-primary">2. Build in thin slices</h3>
+          <p class="mt-2 text-text-muted">
+            Complete user paths over half-built modules. You see working software early and often.
+          </p>
+        </li>
+        <li class="rounded-DEFAULT border border-neutral-200 bg-background p-5">
+          <h3 class="text-primary">3. Ship and learn</h3>
+          <p class="mt-2 text-text-muted">
+            Release, measure the proof metric, then decide the next slice — without locking you into
+            a six-month wish list.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+    <SectionHeading heading="Why founders trust us" />
+    <ul class="space-y-4 text-lg text-text-muted">
+      <li>
+        <strong class="text-primary">Specific over vague.</strong> Concrete deliverables and next
+        steps — not digital transformation fluff.
+      </li>
+      <li>
+        <strong class="text-primary">Honest fit.</strong> If discovery shows a different approach, we
+        say so before you burn runway.
+      </li>
+      <li>
+        <strong class="text-primary">Remote-ready.</strong> Clear ownership and cadence whether you
+        are across town or across time zones.
+      </li>
+    </ul>
+  </section>
+
+  <LeadCTA />
+</BaseLayout>

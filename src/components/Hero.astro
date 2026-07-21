@@ -1,0 +1,106 @@
+---
+import { ArrowRight, Calendar } from 'lucide-astro';
+
+interface Cta {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  heading: string;
+  subheading?: string;
+  primaryCta?: Cta;
+  secondaryCta?: Cta;
+  eyebrow?: string;
+  variant?: 'home' | 'page';
+}
+
+const {
+  heading,
+  subheading,
+  primaryCta,
+  secondaryCta,
+  eyebrow,
+  variant = 'page',
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    'relative overflow-hidden border-b border-neutral-200',
+    variant === 'home' ? 'bg-primary text-white' : 'bg-surface',
+  ]}
+>
+  {
+    variant === 'home' && (
+      <div
+        class="pointer-events-none absolute inset-0 opacity-40"
+        style="background: radial-gradient(ellipse 80% 60% at 70% 20%, rgb(45 212 191 / 0.25), transparent 55%), linear-gradient(180deg, rgb(26 58 82 / 0.5), transparent);"
+        aria-hidden="true"
+      />
+    )
+  }
+  <div
+    class:list={[
+      'relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8',
+      variant === 'home' ? 'py-16 sm:py-24' : 'py-12 sm:py-16',
+    ]}
+  >
+    <div class="animate-fade-up max-w-3xl">
+      {
+        eyebrow && (
+          <p
+            class:list={[
+              'mb-3 font-heading text-sm font-semibold uppercase tracking-wider',
+              variant === 'home' ? 'text-accent' : 'text-secondary',
+            ]}
+          >
+            {eyebrow}
+          </p>
+        )
+      }
+      <h1 class:list={[variant === 'home' ? 'text-white' : 'text-primary']}>{heading}</h1>
+      {
+        subheading && (
+          <p
+            class:list={[
+              'mt-4 max-w-2xl text-lg sm:text-xl',
+              variant === 'home' ? 'text-neutral-200' : 'text-text-muted',
+            ]}
+          >
+            {subheading}
+          </p>
+        )
+      }
+      {
+        (primaryCta || secondaryCta) && (
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            {primaryCta && (
+              <a
+                href={primaryCta.href}
+                class="inline-flex items-center justify-center gap-2 rounded-DEFAULT bg-accent px-5 py-3 text-base font-semibold text-primary transition-colors duration-150 hover:bg-accent-hover"
+              >
+                <Calendar class="size-5" aria-hidden="true" />
+                {primaryCta.label}
+              </a>
+            )}
+            {secondaryCta && (
+              <a
+                href={secondaryCta.href}
+                class:list={[
+                  'inline-flex items-center justify-center gap-2 rounded-DEFAULT px-5 py-3 text-base font-semibold transition-colors duration-150',
+                  variant === 'home'
+                    ? 'border border-neutral-400/40 text-white hover:border-accent hover:text-accent'
+                    : 'border border-neutral-200 text-primary hover:border-secondary hover:bg-neutral-50',
+                ]}
+              >
+                {secondaryCta.label}
+                <ArrowRight class="size-4" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

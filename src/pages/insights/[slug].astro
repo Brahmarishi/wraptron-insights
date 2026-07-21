@@ -1,0 +1,128 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import LeadCTA from '../../components/LeadCTA.astro';
+import {
+  getPublishedPosts,
+  getRelatedPosts,
+  postHref,
+  slugify,
+} from '../../lib/posts';
+import { SITE_URL, ORGANIZATION } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const allPosts = await getPublishedPosts();
+const related = getRelatedPosts(post, allPosts);
+
+const formattedDate = post.data.pubDate.toLocaleDateString('en-IN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  author: {
+    '@type': 'Organization',
+    name: post.data.author || ORGANIZATION.name,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: ORGANIZATION.name,
+    url: ORGANIZATION.url,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `${SITE_URL}/insights/${post.id}`,
+  },
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  jsonLd={articleJsonLd}
+>
+  <article>
+    <header class="border-b border-neutral-200 bg-surface">
+      <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+        <p class="mb-3 flex flex-wrap items-center gap-2 text-sm text-text-muted">
+          <a
+            href={`/insights/category/${slugify(post.data.category)}`}
+            class="font-semibold text-secondary hover:text-accent"
+          >
+            {post.data.category}
+          </a>
+          <span aria-hidden="true">·</span>
+          <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+          <span aria-hidden="true">·</span>
+          <span>{post.data.author}</span>
+        </p>
+        <h1>{post.data.title}</h1>
+        <p class="mt-4 text-xl text-text-muted">{post.data.description}</p>
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {
+            post.data.tags.map((tag) => (
+              <li>
+                <a
+                  href={`/insights/tag/${slugify(tag)}`}
+                  class="rounded-DEFAULT bg-neutral-100 px-2.5 py-1 text-sm text-text-muted hover:bg-neutral-200 hover:text-primary"
+                >
+                  {tag}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </header>
+
+    <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="prose-insight">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <LeadCTA
+    variant="compact"
+    heading="Want this applied to your product?"
+    body="Book a 30-minute discovery call — we’ll map scope, timeline, and fit for your stage."
+  />
+
+  {
+    related.length > 0 && (
+      <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <h2 class="mb-8">Related Insights</h2>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {related.map((rel) => (
+            <PostCard
+              title={rel.data.title}
+              description={rel.data.description}
+              href={postHref(rel)}
+              pubDate={rel.data.pubDate}
+              category={rel.data.category}
+              tags={rel.data.tags}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

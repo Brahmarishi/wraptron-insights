@@ -1,0 +1,27 @@
+---
+import { Sparkles, Code2, Rocket } from 'lucide-astro';
+
+interface Props {
+  title: string;
+  description: string;
+  icon?: 'sparkles' | 'code-2' | 'rocket';
+}
+
+const { title, description, icon = 'sparkles' } = Astro.props;
+---
+
+<div class="rounded-DEFAULT border border-neutral-200 bg-surface p-6 shadow-soft">
+  <div class="mb-4 inline-flex rounded-DEFAULT bg-neutral-100 p-2.5 text-secondary">
+    {
+      icon === 'code-2' ? (
+        <Code2 class="size-6" aria-hidden="true" />
+      ) : icon === 'rocket' ? (
+        <Rocket class="size-6" aria-hidden="true" />
+      ) : (
+        <Sparkles class="size-6" aria-hidden="true" />
+      )
+    }
+  </div>
+  <h3 class="font-heading text-xl font-semibold text-primary">{title}</h3>
+  <p class="mt-2 text-base text-text-muted">{description}</p>
+</div>

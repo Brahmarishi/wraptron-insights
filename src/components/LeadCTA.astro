@@ -1,0 +1,42 @@
+---
+import { Calendar } from 'lucide-astro';
+
+interface Props {
+  heading?: string;
+  body?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  variant?: 'default' | 'compact';
+}
+
+const {
+  heading = 'Ready to turn the idea into a build plan?',
+  body = 'Book a 30-minute discovery call — we’ll map scope, timeline, and fit. No pressure, just clarity on what shipping looks like for your stage.',
+  ctaLabel = 'Book Appointment',
+  ctaHref = '/book',
+  variant = 'default',
+} = Astro.props;
+---
+
+<section
+  class:list={[
+    'border-y border-neutral-200 bg-secondary text-white',
+    variant === 'compact' ? 'py-10' : 'py-14 sm:py-16',
+  ]}
+>
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8"
+  >
+    <div class="max-w-2xl">
+      <h2 class="text-white">{heading}</h2>
+      <p class="mt-3 text-base text-neutral-200 sm:text-lg">{body}</p>
+    </div>
+    <a
+      href={ctaHref}
+      class="inline-flex shrink-0 items-center gap-2 rounded-DEFAULT bg-accent px-5 py-3 text-base font-semibold text-primary transition-colors duration-150 hover:bg-accent-hover"
+    >
+      <Calendar class="size-5" aria-hidden="true" />
+      {ctaLabel}
+    </a>
+  </div>
+</section>
